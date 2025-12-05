@@ -1,0 +1,174 @@
+# MCP Approved Libraries Configuration
+# Only these libraries can be used in LLM-generated code
+
+approved_libraries:
+  # Data Processing
+  - name: pandas
+    alias: pd
+    description: Data manipulation and analysis
+    allowed_methods:
+      - read_excel
+      - DataFrame
+      - Series
+      - concat
+      - merge
+      - groupby
+      - pivot_table
+      - to_dict
+      - to_json
+      - describe
+      - info
+      - head
+      - tail
+      - sum
+      - mean
+      - median
+      - std
+      - min
+      - max
+      - count
+      - value_counts
+      - fillna
+      - dropna
+      - sort_values
+      - filter
+      - apply
+      - map
+      - loc
+      - iloc
+
+  - name: numpy
+    alias: np
+    description: Numerical computations
+    allowed_methods:
+      - array
+      - sum
+      - mean
+      - median
+      - std
+      - min
+      - max
+      - round
+      - floor
+      - ceil
+      - abs
+      - sqrt
+      - power
+      - log
+      - exp
+      - percentile
+      - where
+      - isnan
+      - nan
+
+  # Visualization
+  - name: matplotlib.pyplot
+    alias: plt
+    description: Data visualization
+    allowed_methods:
+      - figure
+      - plot
+      - bar
+      - barh
+      - pie
+      - scatter
+      - hist
+      - boxplot
+      - xlabel
+      - ylabel
+      - title
+      - legend
+      - grid
+      - savefig
+      - tight_layout
+      - subplots
+      - show
+
+  # Excel Handling
+  - name: openpyxl
+    alias: null
+    description: Excel file reading/writing
+    allowed_methods:
+      - load_workbook
+      - Workbook
+
+  # Date/Time (standard library)
+  - name: datetime
+    alias: null
+    description: Date and time operations
+    allowed_methods:
+      - datetime
+      - date
+      - timedelta
+      - strptime
+      - strftime
+
+  # Decimal (standard library)
+  - name: decimal
+    alias: null
+    description: Precise decimal arithmetic
+    allowed_methods:
+      - Decimal
+      - ROUND_HALF_UP
+      - ROUND_DOWN
+
+# Explicitly forbidden libraries - NEVER allow these
+forbidden_libraries:
+  - os
+  - sys
+  - subprocess
+  - shutil
+  - pathlib
+  - requests
+  - urllib
+  - http
+  - socket
+  - pickle
+  - marshal
+  - importlib
+  - __builtins__
+  - eval
+  - exec
+  - compile
+  - open
+  - file
+  - input
+  - raw_input
+  - globals
+  - locals
+  - vars
+  - dir
+  - getattr
+  - setattr
+  - delattr
+  - __import__
+
+# Forbidden patterns in code
+forbidden_patterns:
+  - "import os"
+  - "import sys"
+  - "import subprocess"
+  - "from os import"
+  - "from sys import"
+  - "__import__"
+  - "eval("
+  - "exec("
+  - "compile("
+  - "open("
+  - "file("
+  - ".read()"
+  - ".write("
+  - "os.system"
+  - "subprocess.run"
+  - "subprocess.call"
+  - "subprocess.Popen"
+  - "socket."
+  - "requests."
+  - "urllib."
+
+# Maximum execution limits
+execution_limits:
+  max_execution_time_seconds: 30
+  max_memory_mb: 512
+  max_output_rows: 10000
+  max_output_size_mb: 10

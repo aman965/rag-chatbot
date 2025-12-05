@@ -1,0 +1,9 @@
+{
+  "feedback_id": "fb-6c06ed7e9f0e",
+  "request_id": "req-test-123",
+  "rating": "positive",
+  "feedback_type": "accuracy",
+  "comment": "Test feedback",
+  "correction": null,
+  "timestamp": "2025-12-04T15:40:15.263014"
+}

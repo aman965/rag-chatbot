@@ -1,0 +1,233 @@
+================================================================================
+BLOCK 1: PROJECT SETUP
+================================================================================
+Started: 2024-11-28 09:00:00
+PDF Reference: PDF 8, Sections 2.5, 3.2, 3.3
+Dependencies: None (First Block)
+================================================================================
+
+================================================================================
+STEP 1.1: Setup project structure
+================================================================================
+[2024-11-28 09:00:15] STATUS: STARTED
+[2024-11-28 09:00:15] Reading PDF 8, Section 2.5 (FastAPI Project Structure)...
+[2024-11-28 09:00:30] Creating directory structure:
+
+[2024-11-28 09:00:45] OUTPUT:
+----------------------------------------
+Created directories:
+  ✓ src/
+  ✓ src/api/
+  ✓ src/api/routes/
+  ✓ src/api/schemas/
+  ✓ src/api/middleware/
+  ✓ src/core/
+  ✓ src/services/
+  ✓ src/pipeline/
+  ✓ src/instrumentation/
+  ✓ src/utils/
+  ✓ data/
+  ✓ data/raw/
+  ✓ data/processed/
+  ✓ data/indices/
+  ✓ logs/
+  ✓ logs/metrics/
+  ✓ config/
+  ✓ config/prompts/
+  ✓ tests/
+
+Total: 19 directories created
+----------------------------------------
+
+[2024-11-28 09:01:00] STATUS: SUCCESS
+[2024-11-28 09:01:00] Notes: All directories created. Ready for code files.
+
+Duration: 0:00:45
+================================================================================
+STEP 1.1 COMPLETE
+================================================================================
+
+
+================================================================================
+STEP 1.2: Install dependencies
+================================================================================
+[2024-11-28 09:01:15] STATUS: STARTED
+[2024-11-28 09:01:15] Reading PDF 8, Section 3.2 for dependencies...
+[2024-11-28 09:01:30] Creating requirements.txt...
+
+[2024-11-28 09:02:00] OUTPUT (requirements.txt):
+----------------------------------------
+# Core
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
+python-multipart==0.0.6
+
+# RAG Pipeline
+langchain==0.0.340
+sentence-transformers==2.2.2
+qdrant-client==1.6.9
+rank-bm25==0.2.2
+
+# Document Processing
+pypdf==3.17.0
+pdfplumber==0.10.3
+python-docx==1.1.0
+openpyxl==3.1.2
+pandas==2.1.3
+
+# LLM
+openai==1.3.5
+tiktoken==0.5.1
+
+# Monitoring
+prometheus-client==0.19.0
+
+# Development
+pytest==7.4.3
+httpx==0.25.2
+----------------------------------------
+
+[2024-11-28 09:02:30] Installing dependencies...
+[2024-11-28 09:05:00] All packages installed successfully
+
+[2024-11-28 09:05:00] STATUS: SUCCESS
+[2024-11-28 09:05:00] Notes: Using Python 3.11. All dependencies compatible.
+
+Duration: 0:03:45
+================================================================================
+STEP 1.2 COMPLETE
+================================================================================
+
+
+================================================================================
+STEP 1.3: Configure environment
+================================================================================
+[2024-11-28 09:05:30] STATUS: STARTED
+[2024-11-28 09:05:30] Reading PDF 8, Section 3.3 for environment variables...
+[2024-11-28 09:05:45] Creating .env.example...
+
+[2024-11-28 09:06:00] OUTPUT (.env.example):
+----------------------------------------
+# API Configuration
+API_HOST=0.0.0.0
+API_PORT=8000
+DEBUG=true
+
+# LLM Configuration
+LLM_PROVIDER=openai
+OPENAI_API_KEY=sk-your-key-here
+OPENAI_MODEL=gpt-4-turbo
+
+# Vector Database
+QDRANT_HOST=localhost
+QDRANT_PORT=6333
+QDRANT_COLLECTION=tax_knowledge
+
+# Embeddings
+EMBEDDING_MODEL=sentence-transformers/all-mpnet-base-v2
+EMBEDDING_DEVICE=cpu
+
+# Instrumentation
+INSTRUMENTATION_ENABLED=true
+INSTRUMENTATION_LEVEL=FULL
+LOG_DIR=./logs
+
+# Security
+API_KEY_ENABLED=false
+ADMIN_API_KEY=admin-dev-key
+----------------------------------------
+
+[2024-11-28 09:06:30] Creating docker-compose.yml...
+
+[2024-11-28 09:07:00] OUTPUT (docker-compose.yml):
+----------------------------------------
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_HOST=qdrant
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - qdrant
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+----------------------------------------
+
+[2024-11-28 09:07:30] Testing environment loading...
+[2024-11-28 09:07:35] All environment variables parse correctly
+
+[2024-11-28 09:07:35] STATUS: SUCCESS
+[2024-11-28 09:07:35] Notes: Environment ready. Remember to copy .env.example to .env
+
+Duration: 0:02:05
+================================================================================
+STEP 1.3 COMPLETE
+================================================================================
+
+
+================================================================================
+STEP 1.4: Place source PDFs
+================================================================================
+[2024-11-28 09:08:00] STATUS: STARTED
+[2024-11-28 09:08:00] Checking data/raw/ directory...
+
+[2024-11-28 09:08:15] OUTPUT:
+----------------------------------------
+Files to be placed in data/raw/:
+  [ ] income_tax_act.pdf
+  [ ] gst_act.pdf
+  [ ] companies_act.pdf
+  [ ] cbdt_circulars_2024.pdf
+  [ ] tax_tribunal_cases.pdf
+
+STATUS: Waiting for user to add PDF files
+----------------------------------------
+
+[2024-11-28 09:08:30] STATUS: WAITING
+[2024-11-28 09:08:30] Notes: User needs to place source PDF files in data/raw/
+
+Duration: 0:00:30
+================================================================================
+STEP 1.4 WAITING (User Action Required)
+================================================================================
+
+
+================================================================================
+BLOCK 1 SUMMARY (PARTIAL)
+================================================================================
+Completed: 2024-11-28 09:08:30
+Steps Completed: 3/5 (Step 1.4-1.5 waiting for user)
+Status: PARTIAL - Waiting for source PDFs
+
+Files Created:
+  - requirements.txt
+  - .env.example
+  - docker-compose.yml
+  - 19 directories
+
+Key Outputs:
+  - Project structure: Complete
+  - Dependencies: Installed
+  - Environment config: Ready
+
+Issues Found:
+  - None
+
+Action Required:
+  - User must place PDF files in data/raw/
+  - Then continue with Step 1.5 (Test PDF extraction)
+
+Next Block: Block 2 - Document Processing (after Step 1.5)
+================================================================================

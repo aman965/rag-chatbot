@@ -1,0 +1,204 @@
+# MCP Schema Definitions for Excel Input/Output
+
+# Standard input schemas that the chatbot expects
+input_schemas:
+  # Income Tax Return Data
+  itr_data:
+    description: Income Tax Return data schema
+    columns:
+      - name: pan
+        type: string
+        description: PAN number
+        required: false
+      - name: assessment_year
+        type: string
+        description: Assessment Year (e.g., 2024-25)
+        required: true
+      - name: gross_income
+        type: number
+        description: Gross total income
+        required: true
+      - name: deductions_80c
+        type: number
+        description: Deductions under Section 80C
+        required: false
+        default: 0
+      - name: deductions_80d
+        type: number
+        description: Medical insurance deduction
+        required: false
+        default: 0
+      - name: other_deductions
+        type: number
+        description: Other Chapter VI-A deductions
+        required: false
+        default: 0
+      - name: tax_paid
+        type: number
+        description: Tax already paid/TDS
+        required: false
+        default: 0
+
+  # Employee Salary Data
+  salary_data:
+    description: Employee salary details schema
+    columns:
+      - name: employee_id
+        type: string
+        required: false
+      - name: basic_salary
+        type: number
+        description: Basic salary per month
+        required: true
+      - name: hra
+        type: number
+        description: House Rent Allowance
+        required: false
+        default: 0
+      - name: da
+        type: number
+        description: Dearness Allowance
+        required: false
+        default: 0
+      - name: special_allowance
+        type: number
+        required: false
+        default: 0
+      - name: pf_contribution
+        type: number
+        description: Employee PF contribution
+        required: false
+      - name: professional_tax
+        type: number
+        required: false
+        default: 0
+      - name: rent_paid
+        type: number
+        description: Monthly rent paid (for HRA calculation)
+        required: false
+        default: 0
+      - name: metro_city
+        type: boolean
+        description: Whether residing in metro city
+        required: false
+        default: false
+
+  # Capital Gains Data
+  capital_gains:
+    description: Capital gains transactions
+    columns:
+      - name: transaction_date
+        type: date
+        required: true
+      - name: asset_type
+        type: string
+        description: "Equity/Debt/Property/Gold"
+        required: true
+      - name: acquisition_date
+        type: date
+        required: true
+      - name: acquisition_cost
+        type: number
+        required: true
+      - name: sale_value
+        type: number
+        required: true
+      - name: expenses
+        type: number
+        description: Brokerage and other expenses
+        required: false
+        default: 0
+
+  # GST Data
+  gst_data:
+    description: GST transaction data
+    columns:
+      - name: invoice_date
+        type: date
+        required: true
+      - name: invoice_number
+        type: string
+        required: true
+      - name: gstin
+        type: string
+        description: GSTIN of supplier/recipient
+        required: false
+      - name: taxable_value
+        type: number
+        required: true
+      - name: cgst
+        type: number
+        required: false
+        default: 0
+      - name: sgst
+        type: number
+        required: false
+        default: 0
+      - name: igst
+        type: number
+        required: false
+        default: 0
+      - name: transaction_type
+        type: string
+        description: "Sale/Purchase"
+        required: true
+
+# Output schemas for generated results
+output_schemas:
+  # Tax Calculation Result
+  tax_calculation:
+    description: Income tax calculation result
+    columns:
+      - name: particulars
+        type: string
+      - name: amount
+        type: number
+      - name: section
+        type: string
+        description: Relevant section reference
+
+  # Comparison Result
+  comparison_result:
+    description: Tax regime comparison
+    columns:
+      - name: regime
+        type: string
+        description: "Old/New"
+      - name: gross_income
+        type: number
+      - name: total_deductions
+        type: number
+      - name: taxable_income
+        type: number
+      - name: tax_amount
+        type: number
+      - name: cess
+        type: number
+      - name: total_tax
+        type: number
+
+  # Summary Statistics
+  summary_stats:
+    description: Data summary statistics
+    columns:
+      - name: metric
+        type: string
+      - name: value
+        type: number
+
+# Column type mappings
+type_mappings:
+  string: str
+  number: float
+  integer: int
+  date: datetime
+  boolean: bool
+
+# Date format patterns to try when parsing
+date_formats:
+  - "%Y-%m-%d"
+  - "%d-%m-%Y"
+  - "%d/%m/%Y"
+  - "%Y/%m/%d"
+  - "%d-%b-%Y"
+  - "%d %b %Y"

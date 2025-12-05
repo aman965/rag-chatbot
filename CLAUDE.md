@@ -1,0 +1,1 @@
+- remember to stick to the pdfs and and update one md file where all the progres you update on the go.

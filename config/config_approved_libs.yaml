@@ -1,0 +1,592 @@
+# =============================================================================
+# APPROVED LIBRARIES FOR LOCAL PYTHON EXECUTION
+# =============================================================================
+# This file defines which libraries the LLM-generated code can use.
+# The code validator checks imports against this whitelist.
+# =============================================================================
+
+metadata:
+  version: "1.0"
+  last_updated: "2024-11-28"
+  description: "Approved libraries for RAG chatbot local execution"
+
+# =============================================================================
+# APPROVED LIBRARIES
+# =============================================================================
+
+approved_libraries:
+
+  # ---------------------------------------------------------------------------
+  # DATA PROCESSING
+  # ---------------------------------------------------------------------------
+  
+  - name: pandas
+    version: ">=2.0.0"
+    import_as: pd
+    description: "DataFrame operations, Excel/CSV handling"
+    allowed_functions:
+      - read_excel
+      - read_csv
+      - DataFrame
+      - Series
+      - merge
+      - concat
+      - groupby
+      - pivot_table
+      - crosstab
+      - melt
+      - to_excel
+      - to_csv
+      - to_dict
+      - to_json
+      - describe
+      - info
+      - head
+      - tail
+      - sample
+      - sort_values
+      - sort_index
+      - drop
+      - dropna
+      - fillna
+      - replace
+      - rename
+      - reset_index
+      - set_index
+      - loc
+      - iloc
+      - query
+      - apply
+      - map
+      - transform
+      - agg
+      - sum
+      - mean
+      - median
+      - std
+      - var
+      - min
+      - max
+      - count
+      - nunique
+      - value_counts
+      - isin
+      - between
+      - isna
+      - notna
+      - astype
+      - dt  # datetime accessor
+      - str  # string accessor
+    
+  - name: numpy
+    version: ">=1.24.0"
+    import_as: np
+    description: "Numerical computations"
+    allowed_functions:
+      - array
+      - zeros
+      - ones
+      - empty
+      - arange
+      - linspace
+      - reshape
+      - flatten
+      - transpose
+      - mean
+      - std
+      - var
+      - sum
+      - min
+      - max
+      - argmin
+      - argmax
+      - median
+      - percentile
+      - quantile
+      - cumsum
+      - cumprod
+      - diff
+      - where
+      - select
+      - clip
+      - round
+      - floor
+      - ceil
+      - abs
+      - sqrt
+      - power
+      - exp
+      - log
+      - log10
+      - sin
+      - cos
+      - tan
+      - nan
+      - inf
+      - isnan
+      - isinf
+      - unique
+      - sort
+      - argsort
+      - concatenate
+      - stack
+      - vstack
+      - hstack
+    
+  - name: openpyxl
+    version: ">=3.1.0"
+    description: "Excel file engine (used by pandas)"
+    notes: "Typically used via pandas, not directly"
+    
+  # ---------------------------------------------------------------------------
+  # MATHEMATICAL & STATISTICAL
+  # ---------------------------------------------------------------------------
+    
+  - name: scipy.stats
+    description: "Statistical functions"
+    allowed_functions:
+      - describe
+      - ttest_ind
+      - ttest_1samp
+      - pearsonr
+      - spearmanr
+      - chi2_contingency
+      - norm
+      - t
+      - f
+      - zscore
+      - percentileofscore
+      - mode
+      - skew
+      - kurtosis
+      - sem
+      - iqr
+      
+  - name: math
+    builtin: true
+    description: "Basic mathematical functions"
+    allowed_functions:
+      - sqrt
+      - pow
+      - ceil
+      - floor
+      - trunc
+      - fabs
+      - log
+      - log10
+      - log2
+      - exp
+      - sin
+      - cos
+      - tan
+      - asin
+      - acos
+      - atan
+      - degrees
+      - radians
+      - pi
+      - e
+      - factorial
+      - gcd
+      - isnan
+      - isinf
+      - isfinite
+      
+  - name: statistics
+    builtin: true
+    description: "Statistical functions"
+    allowed_functions:
+      - mean
+      - median
+      - mode
+      - stdev
+      - variance
+      - pstdev
+      - pvariance
+      - quantiles
+      - fmean
+      - geometric_mean
+      - harmonic_mean
+      
+  - name: decimal
+    builtin: true
+    description: "Decimal fixed-point arithmetic"
+    allowed_functions:
+      - Decimal
+      - getcontext
+      - ROUND_HALF_UP
+      - ROUND_DOWN
+      
+  # ---------------------------------------------------------------------------
+  # VISUALIZATION
+  # ---------------------------------------------------------------------------
+      
+  - name: matplotlib.pyplot
+    import_as: plt
+    description: "Plotting and visualization"
+    allowed_functions:
+      - figure
+      - subplot
+      - subplots
+      - plot
+      - scatter
+      - bar
+      - barh
+      - hist
+      - pie
+      - box
+      - violinplot
+      - heatmap
+      - imshow
+      - contour
+      - fill_between
+      - errorbar
+      - axhline
+      - axvline
+      - title
+      - xlabel
+      - ylabel
+      - legend
+      - grid
+      - xlim
+      - ylim
+      - xticks
+      - yticks
+      - annotate
+      - text
+      - colorbar
+      - tight_layout
+      - savefig
+      - show
+      - close
+      - clf
+      - cla
+      - style
+      
+  - name: matplotlib.figure
+    description: "Figure class"
+    allowed_functions:
+      - Figure
+      
+  - name: seaborn
+    import_as: sns
+    description: "Statistical visualizations"
+    allowed_functions:
+      - set_theme
+      - set_style
+      - set_palette
+      - barplot
+      - countplot
+      - boxplot
+      - violinplot
+      - stripplot
+      - swarmplot
+      - pointplot
+      - lineplot
+      - scatterplot
+      - relplot
+      - catplot
+      - heatmap
+      - clustermap
+      - pairplot
+      - jointplot
+      - distplot
+      - histplot
+      - kdeplot
+      - rugplot
+      - regplot
+      - lmplot
+      - residplot
+      
+  # ---------------------------------------------------------------------------
+  # DATE & TIME
+  # ---------------------------------------------------------------------------
+      
+  - name: datetime
+    builtin: true
+    description: "Date and time handling"
+    allowed_functions:
+      - datetime
+      - date
+      - time
+      - timedelta
+      - timezone
+      - now
+      - today
+      - utcnow
+      - strptime
+      - strftime
+      - fromtimestamp
+      - fromisoformat
+      - combine
+      - replace
+      - weekday
+      - isoweekday
+      - isocalendar
+      
+  - name: calendar
+    builtin: true
+    description: "Calendar functions"
+    allowed_functions:
+      - month
+      - monthrange
+      - weekday
+      - isleap
+      - leapdays
+      
+  # ---------------------------------------------------------------------------
+  # DATA STRUCTURES & UTILITIES
+  # ---------------------------------------------------------------------------
+      
+  - name: collections
+    builtin: true
+    description: "Specialized containers"
+    allowed_functions:
+      - Counter
+      - defaultdict
+      - OrderedDict
+      - namedtuple
+      - deque
+      
+  - name: itertools
+    builtin: true
+    description: "Iterator functions"
+    allowed_functions:
+      - chain
+      - combinations
+      - permutations
+      - product
+      - groupby
+      - accumulate
+      - repeat
+      - cycle
+      - zip_longest
+      
+  - name: functools
+    builtin: true
+    description: "Higher-order functions"
+    allowed_functions:
+      - reduce
+      - partial
+      - lru_cache
+      
+  - name: operator
+    builtin: true
+    description: "Operator functions"
+    allowed_functions:
+      - itemgetter
+      - attrgetter
+      - add
+      - sub
+      - mul
+      - truediv
+      
+  # ---------------------------------------------------------------------------
+  # STRING & TEXT
+  # ---------------------------------------------------------------------------
+      
+  - name: re
+    builtin: true
+    description: "Regular expressions"
+    allowed_functions:
+      - match
+      - search
+      - findall
+      - finditer
+      - sub
+      - subn
+      - split
+      - compile
+      - escape
+      
+  - name: string
+    builtin: true
+    description: "String constants and utilities"
+    allowed_functions:
+      - ascii_letters
+      - ascii_lowercase
+      - ascii_uppercase
+      - digits
+      - punctuation
+      - Template
+      - capwords
+      
+  - name: textwrap
+    builtin: true
+    description: "Text wrapping"
+    allowed_functions:
+      - wrap
+      - fill
+      - dedent
+      - indent
+      
+  # ---------------------------------------------------------------------------
+  # JSON & DATA FORMATS
+  # ---------------------------------------------------------------------------
+      
+  - name: json
+    builtin: true
+    description: "JSON encoding/decoding"
+    allowed_functions:
+      - dumps
+      - loads
+      - dump
+      - load
+      
+  - name: csv
+    builtin: true
+    description: "CSV file handling"
+    allowed_functions:
+      - reader
+      - writer
+      - DictReader
+      - DictWriter
+      
+  # ---------------------------------------------------------------------------
+  # TYPING & VALIDATION
+  # ---------------------------------------------------------------------------
+      
+  - name: typing
+    builtin: true
+    description: "Type hints"
+    allowed_functions:
+      - List
+      - Dict
+      - Set
+      - Tuple
+      - Optional
+      - Union
+      - Any
+      - Callable
+      - TypeVar
+      
+  - name: dataclasses
+    builtin: true
+    description: "Data classes"
+    allowed_functions:
+      - dataclass
+      - field
+      - asdict
+      - astuple
+      
+  # ---------------------------------------------------------------------------
+  # COPY & COMPARISON
+  # ---------------------------------------------------------------------------
+      
+  - name: copy
+    builtin: true
+    description: "Shallow and deep copy"
+    allowed_functions:
+      - copy
+      - deepcopy
+
+# =============================================================================
+# EXPLICITLY FORBIDDEN LIBRARIES
+# =============================================================================
+
+forbidden_libraries:
+  # System Access
+  - os
+  - sys
+  - subprocess
+  - shutil
+  - pathlib  # Can be allowed with restrictions
+  - glob
+  - tempfile
+  
+  # Network Access
+  - requests
+  - urllib
+  - urllib3
+  - http
+  - socket
+  - ssl
+  - ftplib
+  - smtplib
+  - poplib
+  - imaplib
+  - telnetlib
+  - asyncio  # Can enable network
+  - aiohttp
+  
+  # Code Execution
+  - pickle
+  - shelve
+  - marshal
+  - importlib
+  - __import__
+  - eval
+  - exec
+  - compile
+  - code
+  - codeop
+  
+  # Process Control
+  - multiprocessing
+  - threading
+  - concurrent
+  - signal
+  - atexit
+  
+  # Potentially Dangerous
+  - ctypes
+  - cffi
+  - webbrowser
+  - pdb
+  - trace
+  - inspect
+  - gc
+
+# =============================================================================
+# FORBIDDEN PATTERNS IN CODE
+# =============================================================================
+
+forbidden_patterns:
+  - pattern: "eval\\s*\\("
+    reason: "Dynamic code execution"
+  - pattern: "exec\\s*\\("
+    reason: "Dynamic code execution"
+  - pattern: "__import__\\s*\\("
+    reason: "Dynamic imports"
+  - pattern: "open\\s*\\([^)]*['\"][wa]"
+    reason: "File write operations"
+  - pattern: "os\\."
+    reason: "OS module access"
+  - pattern: "subprocess\\."
+    reason: "Subprocess execution"
+  - pattern: "sys\\."
+    reason: "System access"
+  - pattern: "requests\\."
+    reason: "Network requests"
+  - pattern: "urllib\\."
+    reason: "Network access"
+  - pattern: "socket\\."
+    reason: "Socket operations"
+  - pattern: "\\.__class__"
+    reason: "Class manipulation"
+  - pattern: "\\.__bases__"
+    reason: "Class hierarchy access"
+  - pattern: "\\.__subclasses__"
+    reason: "Subclass enumeration"
+  - pattern: "\\.__globals__"
+    reason: "Global namespace access"
+  - pattern: "\\.__code__"
+    reason: "Code object access"
+  - pattern: "getattr.*\\("
+    reason: "Dynamic attribute access (review needed)"
+  - pattern: "setattr.*\\("
+    reason: "Dynamic attribute modification"
+  - pattern: "delattr.*\\("
+    reason: "Dynamic attribute deletion"
+
+# =============================================================================
+# RESOURCE LIMITS
+# =============================================================================
+
+execution_limits:
+  timeout_seconds: 30
+  max_memory_mb: 512
+  max_output_size_mb: 10
+  max_file_size_mb: 50
+  max_rows_in_dataframe: 100000
+  max_columns_in_dataframe: 500
